@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PIC Quest"><meta name="theme-color" content="#0b0920"><title>PIC Quest</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Gamified finance exam-prep arcade with music and sound and a Sound check panel. Swipe vertical Reels over a cinematic night-city backdrop with animated charts, one short caption at a time, Spanish glosses, a Why? explainer and a Got it? check. Ten-rung ladder to 10/10, timed mock exams, boss fights, prize wheel, chests, coin shop and an Exam-Ready map. Valuation, DCF, WACC, M&amp;A and markets in English. Also known as an investment banking quiz game or TikTok-style study app.">
+<meta name="claude:search" content="Gamified finance exam-prep arcade with music and sound and a Sound check panel. Swipe vertical, slow Reels over a cinematic night-city backdrop with animated charts, each line shown in English with a Spanish translation underneath, a speed button, a Why? explainer and a Got it? check. Ten-rung ladder to 10/10, timed mock exams, boss fights, prize wheel, chests, coin shop and an Exam-Ready map. Valuation, DCF, WACC, M&amp;A and markets. Also known as an investment banking quiz game or TikTok-style study app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@500;600;700;800&display=swap">
@@ -677,6 +677,18 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .reel.fin .nd .cg{display:none}
 @media (max-height:830px){.reel .voc .vc:nth-child(n+4){display:none}}
 @media (max-height:760px){.reel.fin .res{font-size:.88rem;padding:8px 10px}}
+/* v6.1 Spanish under every line */
+.ces{display:none}
+#rl.es .ces{display:block;margin-top:7px;font:600 clamp(.92rem,4.4vw,1.1rem)/1.3 var(--fb);color:#ffe9a6;text-shadow:0 2px 12px rgba(0,0,0,.7);letter-spacing:0}
+#rl.es .rt .ces{font-size:clamp(.88rem,4vw,1rem);margin-top:5px;opacity:.95}
+#rl.es .rp .ces{color:#3a2a00;text-shadow:none;margin-top:5px}
+#rl.es .nd .ces{font-size:.8rem;color:#ffe9a6;margin-top:3px;display:none}
+#rl.es .nl.cur .nd .ces{display:block}
+#rl.es .cap .cg,#rl.es .nd .cg{display:none}
+.reel.fin .nd .ces{display:none!important}
+@media (max-height:700px){#rl.es .ces{font-size:.84rem;margin-top:4px}#rl.es .rt .ces{display:none}}
+.spd{flex:none;font:800 .7rem/1 var(--fb);letter-spacing:.04em;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:7px 11px;min-height:32px}
+#rl .k-ch.fin .res{display:none}
 
 </style>
 </head>
@@ -2140,6 +2152,10 @@ R('ch','art',"Floating-rate debt, rising rates",["Rates rise","Interest expense 
  "Con deuda a tipo variable, subir tipos baja el beneficio neto pero no el EBIT ni el EBITDA.",
  ["Interest sits below EBIT, so a higher interest cost reduces pre-tax profit and net income but leaves operating profit alone.","Debt 1,000 at a floating 5% moves to 6%: interest +10, pre-tax profit −10, EBIT unchanged.","EV-based multiples ignore financing costs. P/E does not."]);
 
+/* ===== Spanish for every reel title, caption and punch line (shown under the English when the ES switch is on) ===== */
+const RES=[["El beneficio no es caja",["Los ingresos cuentan cuando se *ganan*","La caja cuenta cuando se *cobra*","Puede haber beneficio *sin caja*"],"Pregunta: ¿adónde fue la caja?"],["De la venta a crédito a la caja",["Venta a crédito","Ingreso y una cuenta por cobrar","El beneficio sube","El cliente paga más tarde","Por fin llega la caja"],"Primero el beneficio. Luego la caja."],["El puente hacia la caja",["Net income: de aquí partimos","D&A: se suma, ya no sale caja","ΔNWC: suben los cobros pendientes y baja la caja"],"Tres pasos: del beneficio a la caja."],["La D&A no es fuente de caja",["La D&A *no* es salida de caja","Pero reduce los *impuestos*","Solo el ahorro fiscal es caja"],"D&A +10 con 25% de impuestos = caja +2,5"],["Calidad del beneficio",["Capitalizar un coste sube el *EBITDA*","La caja *sigue saliendo*","Mira mejor *CFO − CapEx*"],"Un buen beneficio viene respaldado por caja."],["El EV en una frase",["El EV es el precio del *negocio entero*","Equity + *deuda* − *caja*","Una casa con caja escondida cuesta menos"],"Resta la caja, suma la deuda."],["De capitalización bursátil a EV",["Empieza por la *capitalización bursátil*","Suma *deuda*, minoritarios y preferentes","Resta la *caja*"],"Suma todos los derechos. Resta la caja utilizable."],["Empareja tus múltiplos",["Múltiplos EV: usan el beneficio *antes de intereses*","Múltiplos de equity: usan el beneficio *después de intereses*","Nunca los mezcles: EV ÷ beneficio neto está mal"],"Los mismos inversores arriba y abajo."],["P/E bajo no significa barato",["Un P/E bajo puede ser *poco crecimiento*","O *mucho riesgo*","O beneficios en su *máximo*: trampa de valor"],"Un múltiplo es un DCF comprimido."],["El ROIC mueve el múltiplo",["Mismo crecimiento, más *ROIC*","Necesita *menos* reinversión","Así que hay más *flujo de caja libre*"],"La calidad merece una prima."],["100 $ hoy valen más que 100 $ mañana",["Puedes *invertirlos* hoy","La *inflación* se come el futuro","*Riesgo*: lo de mañana puede no llegar"],"El tiempo tiene precio: r."],["Valor presente",["FV: el flujo de caja futuro","r: la rentabilidad exigida","n: años hasta cobrarlo"],"Más lejos y más arriesgado vale menos."],["Suben los rendimientos, baja el bono",["Sube el rendimiento de mercado","El cupón antiguo parece bajo","Los compradores piden descuento","El precio del bono baja"],"Cupón fijo. El precio se mueve."],["Trampa: la perpetuidad creciente",["C ÷ (r − g) exige *g < r*","Si g se acerca a r, el valor *explota*","Eso es una *mala hipótesis*"],"Ninguna empresa crece por encima de r para siempre."],["Duración y convexidad",["*Duración*: sensibilidad al rendimiento","ΔP ≈ −Duración × Δy","*Convexidad*: las ganancias superan a las pérdidas"],"Largo plazo y cupón bajo: lo más sensible."],["Un DCF en cuatro pasos",["*Proyecta* el flujo de caja libre","Elige la *tasa de descuento*: el WACC","Añade un *valor terminal*","*Descuenta*, suma y resta la deuda neta"],"Primero EV, luego equity, luego precio por acción."],["Flujo de caja libre sin deuda",["EBIT(1 − t): beneficio tras impuestos, antes de intereses","+ D&A: no es caja, se suma","− CapEx: caja para mantener los activos","− ΔNWC: caja atrapada en la operación"],"El UFCF no incluye intereses: la deuda está en el WACC."],["Valor terminal de Gordon",["UFCF(n): el último año proyectado","g: crecimiento a largo plazo, por debajo del PIB","WACC − g: este diferencial lo decide todo"],"El TV suele ser el 60–80% del EV."],["Trampa: el TV es el modelo",["El TV es el *60–80%* del EV","Cambios pequeños en g o WACC *lo mueven mucho*","Enseña siempre una *tabla de sensibilidad*"],"Por encima del 85% estás apostando."],["El crecimiento no es gratis",["FCF terminal = NOPAT × (1 − g ÷ ROIC)","ROIC = WACC: crecer *no aporta nada*","ROIC < WACC: crecer *destruye* valor"],"El valor exige un ROIC por encima del WACC."],["Qué es realmente el WACC",["El *retorno mínimo* que exigen los inversores","Ponderado por cuánto *financia* cada uno","La *tasa de corte* de los proyectos"],"¿Rinde menos que el WACC? Descártalo."],["CAPM",["Rf: el bono público a 10 años","β: sensibilidad al mercado","ERP: rentabilidad extra por tener acciones"],"Solo se premia el riesgo de mercado."],["Más deuda: ¿qué pasa?",["Añades deuda barata","El escudo fiscal crece","Al principio el WACC baja","El equity es más arriesgado: la β sube","Sube el riesgo de quiebra y el WACC también"],"El punto óptimo está en el medio."],["Trampa: coste de la deuda antes de impuestos",["Los intereses *desgravan*","Usa *Kd × (1 − t)*","O pierdes el *escudo fiscal*"],"Después de impuestos, la deuda es más barata."],["Hamada: desapalancar y reapalancar",["*Desapalanca* la beta de cada comparable","βU = βL ÷ (1 + (1 − t) × D/E)","Haz la *media* y reapalanca con TU D/E"],"Primero compara el riesgo del negocio."],["Las tres decisiones",["*Invertir*: ¿el ROIC supera al WACC?","*Financiar*: ¿deuda o capital?","*Repartir*: ¿dividendo o recompra?"],"Las tres compiten por la misma caja."],["Trampa: un split crea valor",["Un split cambia el *número de acciones*","No el *valor total*","La misma pizza, *más porciones*"],"Los cambios cosméticos no crean valor."],["El día del dividendo",["La empresa paga un dividendo","La caja sale del balance","El valor del equity baja lo mismo","La acción cae más o menos el dividendo"],"El dinero cambió de bolsillo. No se creó valor."],["Método de la autocartera",["In the money: solo opciones con strike por debajo del precio","Proceeds: el dinero cobrado recompra acciones","Price: al precio de mercado de hoy"],"Usa el precio de hoy para la recompra."],["El problema del flujo de caja libre",["La caja ociosa tienta a *pagar de más*","La deuda y los dividendos *disciplinan*","El coste de agencia de la caja libre"],"La deuda disciplina a los directivos."],["Dos formas de valorar",["*Intrínseca*: DCF, tus hipótesis","*Relativa*: comparables, precios de mercado","Usa ambas: *triangula*"],"El football field muestra el rango."],["Por qué un múltiplo es más alto",["Mayor crecimiento sostenible","Mayor ROIC","Menor riesgo","Mayor múltiplo"],"Un múltiplo es un DCF comprimido."],["Trampa: calibrar al precio",["Retocas el WACC hasta que DCF = precio","Eso es *lógica circular*","El modelo *no te dice nada nuevo*"],"Despejar hacia atrás no es valorar."],["DCF inverso",["Parte del *precio de mercado*","Despeja el *crecimiento implícito*","Pregunta: ¿es *creíble*?"],"De «¿barato?» a «¿qué tiene que ser cierto?»"],["Transacciones vs comparables bursátiles",["Comparables bursátiles: precio *minoritario y líquido*","Las transacciones incluyen *control + sinergias*","Por eso salen *más altas*"],"Misma empresa, distinta pregunta."],["Suben los tipos",["El banco central sube tipos","Sube la tasa libre de riesgo","Suben Ke y WACC","Bajan los flujos descontados","Bajan las valoraciones"],"Lo de larga duración es lo que más sufre."],["La curva de tipos",["*Normal*: el largo plazo por encima del corto","*Invertida*: el corto por encima del largo","El mercado espera *bajadas*, a menudo antes de una recesión"],"A los bancos les encanta una curva empinada."],["Trampa: bajar tipos sube la bolsa",["Una bajada puede indicar *economía débil*","Los beneficios pueden caer *más* que el WACC","Pregunta *por qué* se mueven los tipos"],"La causa importa más que la dirección."],["Quantitative easing",["El banco central *compra bonos*","Suben los precios, *bajan los rendimientos*","Una Rf menor sube *todos los activos*"],"La liquidez levanta todos los barcos."],["Fiscal vs monetaria",["*Fiscal*: impuestos y gasto","*Monetaria*: tipos y liquidez","Dos palancas, dos *actores*"],"Sabe quién mueve cada palanca."],["¿Por qué pagar una prima?",["Para comprar *control* hay que convencer a los dueños","Compensa solo si *sinergias > prima*","Cuidado con la *maldición del ganador*"],"Prima típica: del 20 al 40%."],["El test de accretion",["Buyer P/E: lo cara que está tu acción","P/E paid: precio pagado ÷ beneficio del objetivo"],"Una acción cara compra beneficios baratos."],["Cómo paga un LBO",["Compras con mucha deuda","El flujo de caja amortiza la deuda","El EBITDA crece","Sales a un múltiplo","El equity se multiplica"],"Tres palancas: EBITDA, múltiplo y desapalancamiento."],["Trampa: accretive es bueno",["La accretion es *aritmética*","Crear valor es *economía*","Puedes *pagar de más* y seguir siendo accretive"],"Compara el ROIC con el WACC, no solo el EPS."],["El proceso de venta (sell-side)",["*Teaser*, CIM, IOIs, diligencia, ofertas","El banco cobra una *comisión de éxito*","Primero *anónimo*, al final *vinculante*"],"El banco del vendedor dirige la subasta."],["Ya está en el precio",["Los precios contienen *expectativas*","Solo la *sorpresa* mueve la acción","Hasta una buena noticia puede *hundir* el precio"],"¿Mejor o peor de lo esperado?"],["El test de las seis preguntas",["WHAT: qué pasó y por qué","WHO: a quién afecta","CASH: ingresos, margen, flujo de caja","WACC: riesgo o tasa de descuento","WHEN: corto o largo plazo","PRICED IN: lo que esperaba el mercado"],"Aplícalo a cada titular."],["¿Puntual o recurrente?",["Un coste *puntual* cambia poco","Un daño *estructural* reescribe el DCF","*Clasifica* antes de reaccionar"],"Los problemas recurrentes cambian la previsión."],["Una fusión bloqueada",["Precio = P(cierre) × oferta + (1 − P) × valor sin deal","Un bloqueo fija *P = 0*","El precio cae al valor *sin deal*"],"La prima estaba ponderada por probabilidad."],["Deuda variable con tipos al alza",["Suben los tipos","Suben los gastos por intereses","Cae el beneficio antes de impuestos","Cae el beneficio neto","El EBIT no cambia"],"El P/E se mueve, el EV/EBITDA no."]];
+RLD.forEach((r,i)=>{const e=RES[i];if(e){r.ts=e[0];r.ls=e[1];r.ps=e[2]}});
+
 /* ===== CORE: state, utilities, FX, sound, XP, badges ===== */
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -2206,7 +2222,7 @@ const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke=
 const KEY='pic-quest-exam-v2';
 const GOAL=150;
 const BASE=[0,8,10,14,18,24];
-const DEF=()=>({xp:0,streak:0,last:'',day:{},q:{},best:{camino:0,tf:0,ar:0,mt:0,or:0,mm:0,exam:0},hist:[],badges:{},mis:{d:'',a:0,c:0,g:0,r:0,done:[]},fc:{},les:{},cards:{},maxCombo:0,ans:0,ok:0,mute:false,date:'',chest:'',d5:0,perfAr:0,wins:0,coins:0,inv:{f5:3,frz:0},boost:0,wheel:'',boss:{},reels:{},rlike:{},rbest:0,nomus:false,nar:false,jp:0,rseen:0,deep:{},es:true,esv:2,lk:0,sm:'',got:{},unsure:{},sndhint:0});
+const DEF=()=>({xp:0,streak:0,last:'',day:{},q:{},best:{camino:0,tf:0,ar:0,mt:0,or:0,mm:0,exam:0},hist:[],badges:{},mis:{d:'',a:0,c:0,g:0,r:0,done:[]},fc:{},les:{},cards:{},maxCombo:0,ans:0,ok:0,mute:false,date:'',chest:'',d5:0,perfAr:0,wins:0,coins:0,inv:{f5:3,frz:0},boost:0,wheel:'',boss:{},reels:{},rlike:{},rbest:0,nomus:false,nar:false,jp:0,rseen:0,deep:{},es:true,esv:2,lk:0,sm:'',pace:1,got:{},unsure:{},sndhint:0});
 let S=DEF();
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(DEF(),o);S.best=Object.assign(DEF().best,o.best||{});S.mis=Object.assign(DEF().mis,o.mis||{});S.inv=Object.assign(DEF().inv,o.inv||{});if(S.esv!==2){S.es=true;S.esv=2}}}catch(e){}
 let saveT=0;
@@ -3711,10 +3727,11 @@ function rEl(it,idx){
   const gl=l=>{const v=vocabX(l.replace(/\*/g,'').replace(/\|/g,' '),2);return v.length?`<small class="cg">${v.map(g=>`<span><b>${esc(g.t)}</b> ${esc(g.es)}</span>`).join('')}</small>`:''};
   const capH=l=>fk?(p=>`<b class="ct">${rich(p[0])}</b><span class="cm">${rich(p[1]||'')}</span>`)(l.split('|')):rich(l);
   const txt=[r.t,r.l.join(' '),r.p,r.dp.join(' ')].join(' ').replace(/\*/g,'').replace(/\|/g,' ');
-  inner=`<h2 class="rt rv">${rich(r.t)}</h2><div class="rvis rv${ch?' small':''}">${scene(vis)}<div class="rstk" aria-hidden="true">${ic(RKI[r.k][1])}</div></div>`+
+  const ces=s=>s?`<small class="ces">${esc(String(s).replace(/\*/g,''))}</small>`:'';
+  inner=`<h2 class="rt rv">${rich(r.t)}${ces(r.ts)}</h2><div class="rvis rv${ch?' small':''}">${scene(vis)}<div class="rstk" aria-hidden="true">${ic(RKI[r.k][1])}</div></div>`+
    (fk?`<div class="rfm rv">${esc(r.x)}</div>`:'')+
-   (ch?`<div class="rchain">${r.l.map((n,i)=>`<div class="nl rv"><div class="nd">${rich(n)}${gl(n)}</div>${i<r.l.length-1?'<i class="ar">↓</i>':''}</div>`).join('')}</div>`:`<div class="rcapw">${r.l.map(l=>`<div class="cap">${capH(l)}${gl(l)}</div>`).join('')}</div>`)+
-   `<div class="rp rv">${rich(r.p)}</div><div class="res">${esc(r.es)}</div><div class="rend rv"><button class="chipbtn" data-act="rwhy">${ic('help')}Why?</button><button class="chipbtn" data-act="rreplay">${ic('redo')}Replay</button></div><div class="rchk rv" id="rchk-${r.id}"><span>Did you get it?</span><button class="chipbtn ok" data-act="rgot">${ic('check')}Got it</button><button class="chipbtn" data-act="runs">${ic('help')}Not sure</button></div>${vocabChips(txt,3)}`;
+   (ch?`<div class="rchain">${r.l.map((n,i)=>`<div class="nl rv"><div class="nd">${rich(n)}${ces(r.ls&&r.ls[i])}${gl(n)}</div>${i<r.l.length-1?'<i class="ar">↓</i>':''}</div>`).join('')}</div>`:`<div class="rcapw">${r.l.map((l,i)=>`<div class="cap">${capH(l)}${ces(r.ls&&r.ls[i])}${gl(l)}</div>`).join('')}</div>`)+
+   `<div class="rp rv">${rich(r.p)}${ces(r.ps)}</div><div class="res">${esc(r.es)}</div><div class="rend rv"><button class="chipbtn" data-act="rwhy">${ic('help')}Why?</button><button class="chipbtn" data-act="rreplay">${ic('redo')}Replay</button></div><div class="rchk rv" id="rchk-${r.id}"><span>Did you get it?</span><button class="chipbtn ok" data-act="rgot">${ic('check')}Got it</button><button class="chipbtn" data-act="runs">${ic('help')}Not sure</button></div>${vocabChips(txt,3)}`;
  }else if(it.t==='q'){
   inner=`<h2 class="rqt">${rich(it.q.q)}</h2><div class="opts ropts">${it.m.o.map((o,i)=>`<button class="opt" data-act="rqpick" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o.t)}</span></button>`).join('')}</div><div class="fb rexp good" hidden></div>`;
  }else{
@@ -3757,36 +3774,38 @@ function scnCount(root){
   const step=n=>{const k=Math.min(1,Math.max(0,(n-t0)/dur)),e=1-Math.pow(1-k,3);t.textContent=sg+(end*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)};
   requestAnimationFrame(step)})
 }
+const PACEN=['Normal','Slow','Slower'],PACEK=[.6,1,1.6],PK=()=>PACEK[S.pace==null?1:S.pace]||1;
 function runReel(el,it,idx){
+ const sl=ms=>slp(ctl,ms*PK());
  const ctl=mkCtl(),r=it.r,kind=r.k,ch=kind==='ch',caps=$$('.cap',el),pills=$$('.nl',el),steps=ch?pills:caps,N=steps.length,first=!it.seen;
  it.seen=true;rbarSet(0);
  const plain=s=>s.replace(/\*/g,'').replace(/\|/g,'. ');
  (async()=>{
-  await slp(ctl,260);if(ctl.dead)return;
+  await sl(500);if(ctl.dead)return;
   $('.rt',el).classList.add('in');SFX.whoosh();vib(5);
-  await slp(ctl,420);if(ctl.dead)return;
+  await sl(1100);if(ctl.dead)return;
   $('.rvis',el).classList.add('in');SFX.rIn();scnCount($(".rvis",el));
-  await slp(ctl,kind==='f'?700:1100);if(ctl.dead)return;
-  if(kind==='f'){$('.rfm',el).classList.add('in');SFX.stamp();await slp(ctl,700);if(ctl.dead)return}
+  await sl(kind==='f'?1700:2600);if(ctl.dead)return;
+  if(kind==='f'){$('.rfm',el).classList.add('in');SFX.stamp();await sl(1900);if(ctl.dead)return}
   for(let i=0;i<N;i++){
    const e=steps[i],t=plain(r.l[i]);
-   if(ch){e.classList.add('in');SFX.rStep(i);if(i>=N-2)SFX.hit()}
+   if(ch){steps.forEach(p=>p.classList.remove('cur'));e.classList.add('in','cur');SFX.rStep(i);if(i>=N-2)SFX.hit()}
    else{caps.forEach(c=>c.classList.remove('on'));void e.offsetWidth;e.classList.add('on');SFX.rCap(i)}
    vib(6);rbarSet((i+1)/(N+1));
-   if(S.nar){await speak(t);if(ctl.dead)return;await slp(ctl,220)}
-   else{const w=t.split(/\s+/).length;await slp(ctl,ch?950:Math.min(2700,Math.max(1500,600+w*330)))}
+   if(S.nar){await speak(t);if(ctl.dead)return;await sl(220)}
+   else{const w=t.split(/\s+/).length;await sl(ch?3400:Math.min(7000,Math.max(4200,2000+w*500)))}
    if(ctl.dead)return}
   caps.forEach(c=>c.classList.remove('on'));
   const rp=$('.rp',el);rp.classList.add('in');el.classList.add('punch');
   SFX.rPunch();SFX.rSlam();vib([10,30,14]);
   const bb=rp.getBoundingClientRect();confetti(bb.left+bb.width/2,bb.top,28);shake($('.rvis',el));
   if(S.nar){await speak(plain(r.p));if(ctl.dead)return}
-  await slp(ctl,650);if(ctl.dead)return;
+  await sl(1500);if(ctl.dead)return;
   $('.rend',el).classList.add('in');const ck=$('.rchk',el);if(ck&&!(S.got&&S.got[r.id]))ck.classList.add('in');el.classList.add('fin');rbarSet(1);
   if(first&&!S.reels[r.id]){S.reels[r.id]=1;addXp(4);addCoins(1,true);floatXP(rp,'+4 XP')}
   if(first)rWatched();
   const w=$('#rb-why');if(w)w.classList.add('nudge');
-  rAdvance(idx,5200);
+  rAdvance(idx,10000*PK());
  })();
  return ctl;
 }
@@ -3863,7 +3882,7 @@ function openReels(filter){
  RS={filter:filter||null,items:[],used:new Set(),slot:0,act:-1,ctl:null,auto:true,combo:0,n:0,x0:S.xp,io:null};
  const chips=[['','For you'],...W.map(w=>[w.id,w.k])];
  const o=document.createElement('div');o.id='rl';o.className=S.es?'es':'';o.setAttribute('role','dialog');o.setAttribute('aria-label','Reels');
- o.innerHTML=`${BACKDROP}<div class="rtopb"><button class="ib" data-act="rlclose" aria-label="Close reels">${ic('x')}</button><div class="rbarw"><div class="rbar"><u id="rlbar"></u></div></div><span class="rstat" id="rlstat"></span></div>
+ o.innerHTML=`${BACKDROP}<div class="rtopb"><button class="ib" data-act="rlclose" aria-label="Close reels">${ic('x')}</button><div class="rbarw"><div class="rbar"><u id="rlbar"></u></div></div><span class="rstat" id="rlstat"></span><button class="spd" id="rpace" data-act="rpace" aria-label="Reel speed">${PACEN[S.pace==null?1:S.pace]}</button></div>
  <div class="rchips">${chips.map(c=>`<button class="${(RS.filter||'')===c[0]?'on':''}" data-act="rlfilter" data-f="${c[0]}">${esc(c[1])}</button>`).join('')}</div>
  <div class="rfeed" id="rfeed" tabindex="0"></div>
  <div class="rrail"><button class="rb" id="rb-like" data-act="rllike" aria-label="Like this reel">${ic('heart')}<span>Like</span></button><button class="rb" id="rb-why" data-act="rwhy" aria-label="Explain this reel">${ic('help')}<span>Why?</span></button><button class="rb" id="rb-es" data-act="rles" aria-label="Show the Spanish line"><b class="esb">ES</b><span>Spanish</span></button><button class="rb" id="rb-nar" data-act="rlnar" aria-label="Read aloud">${ic('speak')}<span>Voice</span></button><button class="rb on" id="rb-auto" data-act="rlauto" aria-label="Autoplay">${ic('play')}<span>Auto</span></button></div>`;
@@ -3927,6 +3946,7 @@ Object.assign(ACT,{
   if(!S.got[r.id]){S.got[r.id]=1;delete S.unsure[r.id];addXp(2);addCoins(1,true);floatXP(el,'+2 XP');SFX.ok(5);vib([8,20,8]);const b=el.getBoundingClientRect();confetti(b.left+b.width/2,b.top,16)}
   row.innerHTML='<span class="done">'+ic('check')+' Locked in</span>';save();if(RS.auto)rAdvance(RS.act,1700)},
  runs:(d,el)=>{if(!RS)return;const it=RS.items[RS.act];if(!it||it.t!=='h')return;S.unsure=S.unsure||{};S.unsure[it.r.id]=1;save();const row=el.closest('.rchk');row.innerHTML='<span class="done">'+ic('help')+' We will bring it back</span>';openDeep()},
+ rpace:()=>{S.pace=((S.pace==null?1:S.pace)+1)%3;save();const b=$('#rpace');if(b)b.textContent=PACEN[S.pace];toast('Reel speed: '+PACEN[S.pace]);if(RS&&RS.ctl&&RS.items[RS.act]&&RS.items[RS.act].t==='h'&&!$('.reel.on.fin'))rReplay()},
  rwhy:()=>openDeep(),rdclose:()=>closeDeep(),rreplay:()=>rReplay(),
  rles:()=>{S.es=!S.es;save();const o=$('#rl');if(o)o.classList.toggle('es',S.es);railUpdate()},
  rlauto:()=>{if(!RS)return;RS.auto=!RS.auto;if(!RS.auto&&RS.ctl)clearTimeout(RS.ctl.adv);railUpdate()}
