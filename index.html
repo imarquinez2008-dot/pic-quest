@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PIC Quest"><meta name="theme-color" content="#0b0920"><title>PIC Quest</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="claude:search" content="Gamified finance exam-prep arcade with music and sound. Swipe vertical illustrated Reels with animated charts and one short caption at a time, a Why? explainer, and Spanish translation of any word by holding it. Ten-rung ladder to 10/10, timed mock exams scored out of 10, boss fights, daily prize wheel, chests, coin shop and an Exam-Ready map. Valuation, DCF, WACC, M&amp;A and markets in English. Dark neon look with XP and streaks. Also known as an investment banking quiz game or TikTok-style study app.">
+<meta name="claude:search" content="Gamified finance exam-prep arcade with music and sound and a Sound check panel. Swipe vertical Reels over a cinematic night-city backdrop with animated charts, one short caption at a time, Spanish glosses, a Why? explainer and a Got it? check. Ten-rung ladder to 10/10, timed mock exams, boss fights, prize wheel, chests, coin shop and an Exam-Ready map. Valuation, DCF, WACC, M&amp;A and markets in English. Also known as an investment banking quiz game or TikTok-style study app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@500;600;700;800&display=swap">
@@ -620,6 +620,63 @@ input,textarea{-webkit-user-select:text;user-select:text}
 }
 @media (max-height:600px){.reel .voc{display:none}.sc{max-height:16vh}}
 .rstk{top:auto;bottom:-14px;right:-2px;width:46px;height:46px}.rstk .ic{width:24px;height:24px}
+.sndst{font-size:.72rem;line-height:1.4;margin:-2px 0 8px;overflow-wrap:anywhere}
+.sndb{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.btn.sm{padding:8px 12px;font-size:.82rem;min-height:0}
+
+/* ===== v5.2 cinematic reels: night-city "photo" backdrop, glass panels, easier captions ===== */
+#rl{background:#05060f;--wc:#ff3d8a}
+.rbg{display:none}
+.rbgf{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,color-mix(in srgb,var(--wc) 34%,#0b1030) 0%,#0a0d26 38%,#1a1230 62%,color-mix(in srgb,var(--wc) 30%,#2a1330) 84%,#120a1e 100%);transition:background .7s}
+.rbgf .kb{position:absolute;inset:-4%;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.5%,-1%,0)}}
+.rbgf .bk{position:absolute;left:0;right:0;bottom:12%;height:44%;opacity:.8;filter:blur(5px)}
+.rbgf .b1{background:
+ radial-gradient(circle at 12% 70%,rgba(255,196,110,.95) 0 3.4%,transparent 3.8%),radial-gradient(circle at 27% 46%,rgba(255,150,80,.8) 0 2.4%,transparent 2.8%),
+ radial-gradient(circle at 41% 78%,rgba(120,210,255,.85) 0 3%,transparent 3.4%),radial-gradient(circle at 58% 52%,rgba(255,222,150,.9) 0 2.2%,transparent 2.6%),
+ radial-gradient(circle at 73% 74%,rgba(255,120,150,.8) 0 3.6%,transparent 4%),radial-gradient(circle at 88% 50%,rgba(150,220,255,.85) 0 2.6%,transparent 3%),
+ radial-gradient(circle at 5% 40%,rgba(255,230,170,.7) 0 1.8%,transparent 2.2%),radial-gradient(circle at 66% 30%,rgba(255,180,120,.65) 0 1.8%,transparent 2.2%);animation:bk1 9s ease-in-out infinite alternate}
+.rbgf .b2{bottom:4%;height:36%;filter:blur(11px);opacity:.7;background:
+ radial-gradient(circle at 20% 60%,rgba(255,206,130,.9) 0 6%,transparent 6.6%),radial-gradient(circle at 50% 70%,rgba(110,200,255,.8) 0 7%,transparent 7.6%),
+ radial-gradient(circle at 80% 55%,rgba(255,130,170,.8) 0 6.4%,transparent 7%),radial-gradient(circle at 35% 30%,rgba(255,238,190,.7) 0 4.6%,transparent 5.2%),radial-gradient(circle at 92% 82%,rgba(255,206,130,.8) 0 5%,transparent 5.6%);animation:bk2 12s ease-in-out infinite alternate}
+@keyframes bk1{from{transform:translateX(-1.5%) scale(1)}to{transform:translateX(1.5%) scale(1.04)}}
+@keyframes bk2{from{transform:translateX(2%)}to{transform:translateX(-2%) scale(1.06)}}
+.rbgf .sky{position:absolute;left:0;right:0;bottom:0;width:100%;height:34%;display:block}
+.rbgf .sky.far{filter:blur(1.4px);opacity:.9;bottom:2%}
+.rbgf .gr{position:absolute;inset:-20%;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain .9s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.rbgf .vg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(0,0,0,.62) 100%),linear-gradient(180deg,rgba(0,0,0,.34),transparent 24%,transparent 60%,rgba(0,0,0,.3))}
+.rfeed{position:relative;z-index:2}
+.reel.fin .rhint{display:none}
+.reel{background:transparent}
+/* glass panel behind the illustration */
+.rvis{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:12px 8px 8px;-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 22px 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.28)}
+.rvis .sc{filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+.rstk{box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.4)}
+/* captions: slam in, highlight sweep, Spanish glosses */
+.cap.on{animation:slam .42s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes slam{0%{opacity:0;transform:scale(1.55);filter:blur(7px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+.cap{text-shadow:0 3px 18px rgba(0,0,0,.65),0 1px 2px rgba(0,0,0,.6)}
+.cap b,.cap mark,.cap .hl{background:linear-gradient(90deg,var(--wc),var(--wc)) no-repeat 0 92%/0 .16em;animation:sweep .7s .35s ease-out forwards}
+@keyframes sweep{to{background-size:100% .16em}}
+.cg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cg span{font:600 .74rem/1.2 var(--fb);color:#e9f9ff;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:3px 8px;text-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cg b{color:#7fe8ff;font-weight:800;background:none;animation:none}
+.nd .cg{justify-content:center;margin-top:4px}.nd .cg span{font-size:.66rem;padding:2px 6px}
+.rp{box-shadow:0 10px 26px rgba(0,0,0,.45),0 6px 0 color-mix(in srgb,var(--wc) 55%,#000)}
+/* "Did you get it?" */
+.rchk{display:none;align-items:center;gap:8px;flex-wrap:wrap;font:700 .82rem/1 var(--fb);color:#fff}
+.rchk.in{display:flex;animation:rpop .5s cubic-bezier(.2,1.6,.4,1)}
+.chipbtn.ok{background:var(--grn);color:#06220f;border-color:transparent}
+.rchk .done{display:inline-flex;align-items:center;gap:6px;color:#9dffc2}.rchk .done .ic{width:16px;height:16px}
+.rrev{margin-left:8px;font:800 .62rem/1 var(--fb);letter-spacing:.1em;text-transform:uppercase;color:#1b1200;background:var(--yel);border-radius:8px;padding:3px 7px}
+@media (max-height:700px){.cg{margin-top:5px}.cg span{font-size:.66rem;padding:2px 6px}.rvis{padding:8px 6px 4px;border-radius:18px}.rchk{font-size:.74rem}}
+@media (max-height:600px){.cg{display:none}}
+@media (prefers-reduced-motion:reduce){.rbgf .kb,.rbgf .bk,.rbgf .gr,.cap.on{animation:none}}
+.rvis.small{display:none}
+.reel.fin .nd .cg{display:none}
+@media (max-height:830px){.reel .voc .vc:nth-child(n+4){display:none}}
+@media (max-height:760px){.reel.fin .res{font-size:.88rem;padding:8px 10px}}
 
 </style>
 </head>
@@ -2149,9 +2206,9 @@ const ic=(n,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke=
 const KEY='pic-quest-exam-v2';
 const GOAL=150;
 const BASE=[0,8,10,14,18,24];
-const DEF=()=>({xp:0,streak:0,last:'',day:{},q:{},best:{camino:0,tf:0,ar:0,mt:0,or:0,mm:0,exam:0},hist:[],badges:{},mis:{d:'',a:0,c:0,g:0,r:0,done:[]},fc:{},les:{},cards:{},maxCombo:0,ans:0,ok:0,mute:false,date:'',chest:'',d5:0,perfAr:0,wins:0,coins:0,inv:{f5:3,frz:0},boost:0,wheel:'',boss:{},reels:{},rlike:{},rbest:0,nomus:false,nar:false,jp:0,rseen:0,deep:{},es:false,lk:0});
+const DEF=()=>({xp:0,streak:0,last:'',day:{},q:{},best:{camino:0,tf:0,ar:0,mt:0,or:0,mm:0,exam:0},hist:[],badges:{},mis:{d:'',a:0,c:0,g:0,r:0,done:[]},fc:{},les:{},cards:{},maxCombo:0,ans:0,ok:0,mute:false,date:'',chest:'',d5:0,perfAr:0,wins:0,coins:0,inv:{f5:3,frz:0},boost:0,wheel:'',boss:{},reels:{},rlike:{},rbest:0,nomus:false,nar:false,jp:0,rseen:0,deep:{},es:true,esv:2,lk:0,sm:'',got:{},unsure:{},sndhint:0});
 let S=DEF();
-try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(DEF(),o);S.best=Object.assign(DEF().best,o.best||{});S.mis=Object.assign(DEF().mis,o.mis||{});S.inv=Object.assign(DEF().inv,o.inv||{})}}catch(e){}
+try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(DEF(),o);S.best=Object.assign(DEF().best,o.best||{});S.mis=Object.assign(DEF().mis,o.mis||{});S.inv=Object.assign(DEF().inv,o.inv||{});if(S.esv!==2){S.es=true;S.esv=2}}}catch(e){}
 let saveT=0;
 const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},150)};
 
@@ -2279,18 +2336,43 @@ function checkBadges(){
 }
 
 /* ===== AUDIO v2: sound effects, procedural music, optional narration (WebAudio, no files) ===== */
-let AC=null,SB=null,MBus=null;
+let AC=null,SB=null,MBus=null,TGT=null;
+/* AU = audio unlock / fallback state. mode "web" = WebAudio (default). mode "html" = pre-rendered clips played through <audio> elements (works when WebAudio is blocked or muted by the iPhone silent switch) */
+const AU={el:null,an:null,ready:false,hm:null,pool:[],unl:false,clips:{},busy:{},music:{}};
+const isHtml=()=>S.sm==='html';
 function buildBus(a){
  const comp=a.createDynamicsCompressor();
  comp.threshold.value=-16;comp.knee.value=24;comp.ratio.value=8;comp.attack.value=.004;comp.release.value=.22;
- comp.connect(a.destination);
+ const master=a.createGain();master.gain.value=2.6;
+ const lim=a.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=2;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.1;
+ comp.connect(master);master.connect(lim);lim.connect(a.destination);
  const sb=a.createGain();sb.gain.value=1;sb.connect(comp);
  const mb=a.createGain();mb.gain.value=.55;mb.connect(comp);
- return {sb,mb,comp};
+ return {sb,mb,comp:lim};
 }
 const ac=()=>{try{
- if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const b=buildBus(AC);SB=b.sb;MBus=b.mb}
- if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+ if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const b=buildBus(AC);SB=b.sb;MBus=b.mb;
+  try{AU.an=AC.createAnalyser();AU.an.fftSize=1024;b.comp.connect(AU.an)}catch(e){}
+  AC.onstatechange=()=>{try{auInfo()}catch(e){}}}
+ if(AC.state!=='running'){const p=AC.resume();if(p&&p.catch)p.catch(()=>{})}   /* also handles iOS "interrupted" */
+ return AC}catch(e){return null}};
+/* ---------- WAV helpers ---------- */
+function wavData(f32,rate,ints){
+ const n=f32.length,b=new ArrayBuffer(44+n*2),v=new DataView(b);
+ const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++){const x=ints?f32[i]:Math.max(-1,Math.min(1,f32[i]))*32767;v.setInt16(44+i*2,x,true)}
+ return new Uint8Array(b)}
+function dataUri(u8){let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return 'data:audio/wav;base64,'+btoa(s)}
+const SILENT=(()=>{const n=4000,a=new Int16Array(n);for(let i=0;i<n;i++)a[i]=i%2;return dataUri(wavData(a,8000,true))})();
+/* keeps the iPhone audio session in "playback" so the ringer/silent switch does not mute WebAudio */
+function auKeep(){
+ try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+ try{
+  if(!AU.el){const e=new Audio();e.src=SILENT;e.loop=true;e.preload='auto';e.setAttribute('playsinline','');AU.el=e}
+  if(AU.el.paused){const p=AU.el.play();if(p&&p.catch)p.catch(()=>{})}
+ }catch(e){}
+}
 const mkNoise=a=>{const n=a.sampleRate,b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;return b};
 /* low-level voices: they take an explicit context, bus and absolute time, so the music can also render offline */
 function T(a,bus,f,d,type,v,t,slide){
@@ -2312,10 +2394,18 @@ function PAD(a,bus,freqs,t,d,v){
  freqs.forEach((fr,i)=>{const o=a.createOscillator();o.type='triangle';o.frequency.value=fr;o.detune.value=(i-1)*6;o.connect(f);o.start(t);o.stop(t+d+.05)});
 }
 /* sound effects (also silenced by the "Sound effects" switch) */
-const sx=(f,d,type,v,t0,slide)=>{if(S.mute)return;const a=ac();if(!a||!SB)return;try{T(a,SB,f,d,type,v,a.currentTime+(t0||0),slide)}catch(e){}};
-const sn=(d,v,t0,fc,type,q)=>{if(S.mute)return;const a=ac();if(!a||!SB)return;try{N(a,SB,d,v,a.currentTime+(t0||0),fc,type,q)}catch(e){}};
+const sx=(f,d,type,v,t0,slide)=>{
+ if(TGT){try{T(TGT.a,TGT.sb,f,d,type,v,.01+(t0||0),slide)}catch(e){}return}
+ if(S.mute)return;
+ if(isHtml()){hPlayKey('t|'+[f,d,type,v,slide||0].join('|'),(r,rate)=>{},d+.05,(t0||0),(a,b)=>T(a,b.sb,f,d,type,v,.01,slide));return}
+ const a=ac();if(!a||!SB)return;try{T(a,SB,f,d,type,v,a.currentTime+(t0||0),slide)}catch(e){}};
+const sn=(d,v,t0,fc,type,q)=>{
+ if(TGT){try{N(TGT.a,TGT.sb,d,v,.01+(t0||0),fc,type,q)}catch(e){}return}
+ if(S.mute)return;
+ if(isHtml()){hPlayKey('n|'+[d,v,fc,type,q||0].join('|'),()=>{},d+.05,(t0||0),(a,b)=>N(a,b.sb,d,v,.01,fc,type,q));return}
+ const a=ac();if(!a||!SB)return;try{N(a,SB,d,v,a.currentTime+(t0||0),fc,type,q)}catch(e){}};
 const tone=(f,d,type='sine',v=.08,t0=0,slide)=>sx(f,d,type,v,t0,slide);
-const SFX={
+const SFXR={
  ok(c=0){const b=523*(1+Math.min(c,10)*.05);sx(b,.12,'triangle',.1);sx(b*1.5,.16,'triangle',.08,.07);if(c>=6)sx(b*2,.22,'sine',.05,.13)},
  bad(){sx(190,.3,'sawtooth',.06,0,80);sn(.18,.05,0,260,'lowpass')},
  tick(){sx(880,.04,'square',.025)},
@@ -2329,10 +2419,27 @@ const SFX={
  stamp(){sx(95,.22,'sine',.35,0,45);sn(.06,.18,0,220,'lowpass')},
  riser(d=.7){sx(180,d,'sawtooth',.035,0,1500);sn(d,.05,0,1800,'highpass')},
  spin(p=0){sx(900+p*500,.025,'square',.028)},
- jackpot(){[523,659,784,1047,1319,1568,2093].forEach((f,i)=>{sx(f,.2,'triangle',.1,i*.085);sx(f*2,.12,'sine',.03,i*.085)});setTimeout(SFX.coin,700)},
- chest(){SFX.riser(.75);setTimeout(SFX.win,780)},
- fire(){sn(.5,.1,0,900,'bandpass',.6);sx(330,.42,'sawtooth',.04,0,990)}
+ jackpot(){[523,659,784,1047,1319,1568,2093].forEach((f,i)=>{sx(f,.2,'triangle',.1,i*.085);sx(f*2,.12,'sine',.03,i*.085)});sx(988,.08,'square',.045,.7);sx(1319,.22,'square',.045,.77)},
+ chest(){SFXR.riser(.75);[392,523,659,784,1047,1319].forEach((f,i)=>sx(f,.22,'triangle',.1,.78+i*.08))},
+ fire(){sn(.5,.1,0,900,'bandpass',.6);sx(330,.42,'sawtooth',.04,0,990)},
+ /* reel sounds (used to be inline in reels.js) */
+ rIn(){sx(520,.1,'triangle',.07);sx(780,.14,'triangle',.05,.07)},
+ rCap(i=0){sx(430+i*55,.09,'sine',.07);sx(860+i*80,.06,'triangle',.03,.05)},
+ rStep(i=0){sx(300+i*85,.14,'triangle',.09)},
+ rPunch(){sx(660,.12,'triangle',.08);sx(990,.22,'triangle',.07,.08);sx(1320,.3,'sine',.05,.16)},
+ rSlam(){sx(110,.3,'sine',.32,0,40);sn(.1,.14,0,300,'lowpass')},
+ rBeep(){sx(880,.35,'sine',.18)}
 };
+/* public SFX: live WebAudio, or a pre-rendered clip in "html" mode */
+const SFX={};
+const SFXLEN={chest:1.7,jackpot:1.5,win:.9,lvl:.8,riser:1.0,boom:.5,fire:.6,spin:.12,tick:.1};
+for(const k in SFXR)SFX[k]=(...args)=>{
+ if(TGT||!isHtml())return SFXR[k](...args);
+ if(S.mute)return;
+ const q=args.map(x=>typeof x==='number'?Math.round(x*4)/4:x);
+ hPlayKey('s|'+k+'|'+q.join(','),()=>{},SFXLEN[k]||.8,0,()=>{TGT_RUN(()=>SFXR[k](...q))});
+};
+const TGT_RUN=f=>f();
 const vib=p=>{try{if(!S.mute&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
 
 /* ---------- procedural music: A minor, 104 BPM, three intensity layers ---------- */
@@ -2369,15 +2476,18 @@ function musTick(){
  while(MU.next<AC.currentTime+.2){musStep(AC,MBus,MU.next,MU.step,MU.lvl,spb);MU.next+=spb;MU.step=(MU.step+1)%64;MU.notes++}
 }
 const Music={
+ stopWeb(){clearInterval(MU.tid);try{if(MBus&&AC)MBus.gain.setTargetAtTime(.0001,AC.currentTime,.05)}catch(e){}},
  start(){
-  if(S.nomus||MU.on)return;const a=ac();if(!a||!MBus)return;
+  if(S.nomus||MU.on)return;
+  if(isHtml()){MU.on=true;hMusic();return}
+  const a=ac();if(!a||!MBus)return;
   MU.on=true;MU.next=a.currentTime+.1;MU.step=0;
   MBus.gain.cancelScheduledValues(a.currentTime);MBus.gain.setValueAtTime(.0001,a.currentTime);MBus.gain.linearRampToValueAtTime(.55,a.currentTime+1.2);
   MU.tid=setInterval(musTick,50);
  },
- stop(){MU.on=false;clearInterval(MU.tid)},
+ stop(){MU.on=false;clearInterval(MU.tid);try{if(AU.hm)AU.hm.pause()}catch(e){}AU.hmL=-1},
  kick(){if(!MU.on&&!S.nomus)Music.start()},
- level(n){MU.lvl=n},
+ level(n){if(MU.lvl===n)return;MU.lvl=n;if(isHtml()&&MU.on)hMusic()},
  set(on){S.nomus=!on;save();if(on)Music.start();else Music.stop()},
  /* offline render for testing: returns a Promise<AudioBuffer> */
  render(sec,lvl){
@@ -2387,8 +2497,76 @@ const Music={
   return a.startRendering();
  }
 };
-const duck=on=>{try{if(AC&&MBus)MBus.gain.setTargetAtTime(on?.2:.55,AC.currentTime,.15)}catch(e){}};
-document.addEventListener('visibilitychange',()=>{try{if(!AC)return;if(document.hidden){hush();AC.suspend()}else AC.resume()}catch(e){}});
+/* ---------- html fallback: render once offline, play through <audio> elements ---------- */
+function hInit(){
+ if(AU.pool.length)return;
+ for(let i=0;i<6;i++){const e=new Audio();e.preload='auto';e.setAttribute('playsinline','');AU.pool.push(e)}
+ AU.hm=new Audio();AU.hm.loop=true;AU.hm.setAttribute('playsinline','');
+}
+function hUnlock(){   /* must run inside a user gesture: unlocks every element so later plays work without a tap */
+ hInit();if(AU.unl)return;AU.unl=true;
+ [...AU.pool,AU.hm].forEach(e=>{try{e.src=SILENT;const p=e.play();if(p&&p.then)p.then(()=>e.pause()).catch(()=>{AU.unl=false})}catch(x){AU.unl=false}});
+}
+function hRender(sec,fn){
+ return new Promise((res,rej)=>{
+  try{
+   const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,rate=22050,a=new OC(1,Math.ceil(rate*sec),rate),b=buildBus(a);
+   TGT={a,sb:b.sb,mb:b.mb};try{fn(a,b)}finally{TGT=null}
+   a.oncomplete=e=>res(e.renderedBuffer.getChannelData(0));
+   const p=a.startRendering();if(p&&p.then)p.then(buf=>res(buf.getChannelData(0))).catch(rej);
+  }catch(e){TGT=null;rej(e)}
+ })}
+function hClip(key,sec,fn){
+ if(AU.clips[key])return Promise.resolve(AU.clips[key]);
+ if(AU.busy[key])return AU.busy[key];
+ return AU.busy[key]=hRender(sec,fn).then(f=>{
+  const n=Math.min(f.length,Math.floor(22050*sec));let m=0;for(let i=0;i<n;i++){const x=Math.abs(f[i]);if(x>m)m=x}
+  const g=m>0?Math.min(3,(key[0]==='m'?.5:.9)/m):1,o=new Float32Array(n);for(let i=0;i<n;i++)o[i]=f[i]*g;   /* normalise */
+  return AU.clips[key]=dataUri(wavData(o,22050))});
+}
+function hPlayKey(key,_u,sec,delay,fn){
+ if(S.mute)return;hInit();
+ const go=()=>hClip(key,sec,fn).then(uri=>{
+  const e=AU.pool.find(x=>x.paused||x.ended)||AU.pool[0];try{e.src=uri;e.currentTime=0;e.volume=1;const p=e.play();if(p&&p.catch)p.catch(()=>{})}catch(x){}
+ }).catch(()=>{});
+ if(delay>0)setTimeout(go,delay*1000);else go();
+}
+function hMusic(){
+ if(S.nomus||!MU.on||!isHtml())return;hInit();const l=MU.lvl;
+ if(AU.hmL===l&&!AU.hm.paused)return;
+ const spb=60/MU.bpm/4,sec=spb*64+.05;
+ hClip('m'+l,sec,(a,b)=>{MU.lead=3;for(let i=0;i<64;i++)musStep(a,b.mb,.02+i*spb,i,l,spb)}).then(uri=>{
+  if(!MU.on||S.nomus||!isHtml())return;
+  if(MU.lvl!==l)return hMusic();
+  const e=AU.hm;AU.hmL=l;e.src=uri;e.volume=.55;try{const p=e.play();if(p&&p.catch)p.catch(()=>{})}catch(x){}
+ }).catch(()=>{});
+}
+/* ---------- mode switching + gesture unlock ---------- */
+function auMode(m){S.sm=m==='html'?'html':'';save();
+ const was=MU.on;
+ if(m==='html'){hUnlock();if(was){Music.stopWeb();AU.hmL=-1;hMusic()}}
+ else{if(AU.hm)AU.hm.pause();AU.hmL=-1;if(was){MU.on=false;Music.start()}}
+ auInfo()}
+function auUnlock(){
+ try{
+  const ok=AC&&AC.state==='running'&&AU.el&&!AU.el.paused&&(!isHtml()||AU.unl);
+  if(ok)return;
+  auKeep();const a=ac();
+  if(a){try{const b=a.createBuffer(1,1,22050),s=a.createBufferSource();s.buffer=b;s.connect(a.destination);s.start(0)}catch(e){}}
+  if(isHtml())hUnlock();
+  if(!AU.ready){AU.ready=true;if(!S.sndhint){S.sndhint=1;save();setTimeout(()=>{if(typeof toast==='function')toast('Sound is on. No sound? Flip the iPhone side switch, or Settings → Sound check')},600)}setTimeout(()=>{if(!S.sm&&(!AC||AC.state!=='running')){auMode('html');if(typeof toast==='function')toast('Sound: using backup mode')}},1100)}
+  auInfo();
+ }catch(e){}
+}
+['touchend','pointerup','click','keydown'].forEach(t=>document.addEventListener(t,auUnlock,{capture:true,passive:true}));
+function auInfo(){
+ const el=document.getElementById('sndst');if(!el)return;
+ const st=[`WebAudio: ${AC?AC.state:'not started'}`,`Mode: ${isHtml()?'B (backup)':'A (standard)'}`,`Silent-switch fix: ${AU.el&&!AU.el.paused?'on':'off'}${navigator.audioSession?' · audioSession '+navigator.audioSession.type:''}`,`Sound effects ${S.mute?'OFF':'on'} · Music ${S.nomus?'OFF':'on'}`];
+ el.textContent=st.join(' · ');
+}
+const duck=on=>{try{if(AC&&MBus)MBus.gain.setTargetAtTime(on?.2:.55,AC.currentTime,.15);if(AU.hm)AU.hm.volume=on?.2:.55}catch(e){}};
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden){hush();if(AC)AC.suspend();if(AU.el)AU.el.pause();if(AU.hm)AU.hm.pause()}else{if(AC)AC.resume();auKeep();if(isHtml()&&MU.on){AU.hmL=-1;hMusic()}}}catch(e){}});
+window.addEventListener('pageshow',()=>{try{auKeep();if(AC)AC.resume()}catch(e){}});
 
 /* ---------- optional narration (speech synthesis, English) ---------- */
 const NARok=(()=>{try{return 'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined'}catch(e){return false}})();
@@ -3174,9 +3352,12 @@ function settings(){
  <label class="row"><span>Sound effects and haptics</span><button class="sw ${S.mute?'':'on'}" id="swm" data-act="mute" role="switch" aria-checked="${!S.mute}"><i></i></button></label>
  <label class="row"><span>Music</span><button class="sw ${S.nomus?'':'on'}" id="swmu" data-act="musicsw" role="switch" aria-checked="${!S.nomus}"><i></i></button></label>
  <label class="row"><span>Read reels aloud</span><button class="sw ${S.nar?'on':''}" id="swnar" data-act="narsw" role="switch" aria-checked="${!!S.nar}"><i></i></button></label>
+ <div class="row"><span>Sound check</span><button class="btn sm" data-act="sndtest">Play test</button></div>
+ <p class="mut sm sndst" id="sndst"></p><div id="sndans"></div>
  <label class="row" for="exd"><span>Exam date</span><input type="date" id="exd" value="${esc(S.date)}"></label>
  <button class="btn ghost wide" id="rst" data-act="reset">Delete all progress</button></div>`;
  $('#exd').addEventListener('change',e=>{S.date=e.target.value;save();if(CUR.n==='home')V.home()});
+ auInfo();
 }
 
 /* ---------- actions ---------- */
@@ -3225,6 +3406,22 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').hidden=true});
 
 Object.assign(ACT,{
+ sndtest:()=>{
+  const ans=$('#sndans');if(!ans)return;
+  if(S.mute){ans.innerHTML='<p class="mut sm">Sound effects are OFF. Turn the first switch on, then test again.</p>';return}
+  auUnlock();auKeep();hUnlock();
+  ans.innerHTML='<p class="mut sm">Listen for two beeps: a low soft one, then a higher buzzy one…</p>';
+  const a=ac();try{if(a&&SB)T(a,SB,520,.4,'sine',.22,a.currentTime+.05)}catch(e){}
+  setTimeout(()=>{hInit();hClip('beepB',.5,(c,b)=>T(c,b.sb,1040,.38,'square',.1,.02)).then(u=>{const e=AU.pool[0];e.src=u;e.currentTime=0;const p=e.play();if(p&&p.catch)p.catch(()=>{})}).catch(()=>{})},1100);
+  setTimeout(()=>{ans.innerHTML='<p class="sm"><b>What did you hear?</b></p><div class="sndb"><button class="btn sm" data-act="sndans" data-r="both">Both beeps</button><button class="btn sm" data-act="sndans" data-r="a">Only the low one</button><button class="btn sm" data-act="sndans" data-r="b">Only the high one</button><button class="btn sm ghost" data-act="sndans" data-r="none">Nothing</button></div>'},2300);
+ },
+ sndans:d=>{
+  const ans=$('#sndans'),r=d.r;
+  if(r==='both'||r==='a'){auMode('web');ans.innerHTML='<p class="sm">Good. Standard sound mode (A) is on.</p>'}
+  else if(r==='b'){auMode('html');ans.innerHTML='<p class="sm">Backup sound mode (B) is on now. Everything will play through it.</p>'}
+  else{auMode('html');ans.innerHTML='<p class="sm">Backup sound mode (B) is on. Still nothing? Check: 1) the side switch on the iPhone (no orange showing), 2) the volume buttons, 3) Bluetooth or other audio apps, 4) Control Center → Silent / Focus off. Then press Play test again.</p>'}
+  auInfo();
+ },
  reelsw:d=>go('reels',d.w),
  bosslock:()=>{SFX.bad();toast(`${ic('lock')} Finish this world's lesson to unlock its boss`)},
  musicsw:()=>{Music.set(!!S.nomus);const b=$('#swmu');if(b){b.classList.toggle('on',!S.nomus);b.setAttribute('aria-checked',String(!S.nomus))}hud()},
@@ -3481,14 +3678,28 @@ function composeReels(n){
   if(!pool.length){[...U].filter(k=>k[0]==='m').forEach(k=>U.delete(k));pool=TF.map((_,i)=>i)}
   const i=pick(pool);U.add('m'+i);return {t:'m',i};
  };
+ const un=hr.filter(x=>S.unsure&&S.unsure[x.id]);
  while(out.length<n){
   const slot=RS.slot++%4;
-  if(slot===0||slot===2){const r=hu.shift()||hr.shift();if(r){U.add(r.id);out.push({t:'h',r})}else out.push(takeQ())}
+  if(slot===0||slot===2){let r=null;if(un.length&&Math.random()<.55){r=un.shift();const k=hr.indexOf(r);if(k>=0)hr.splice(k,1)}else r=hu.shift()||hr.shift();if(r){U.add(r.id);out.push({t:'h',r})}else out.push(takeQ())}
   else if(slot===1)out.push(f?takeQ():takeM());
   else out.push(takeQ());
  }
  return out;
 }
+
+
+/* ---------- cinematic backdrop: layered night skyline, bokeh lights, grain and vignette (all generated, no image files) ---------- */
+const SKY=(()=>{let s=11;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+ const layer=(hMin,hMax,fill,win)=>{let x=-8,o='';
+  while(x<410){const w=14+R()*26|0,h=hMin+R()*(hMax-hMin)|0,y=140-h;
+   o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+   if(R()<.3)o+=`<rect x="${x+w/2-.6}" y="${y-8}" width="1.2" height="8" fill="${fill}"/>`;
+   for(let wy=y+5;wy<134;wy+=6)for(let wx=x+3;wx<x+w-3;wx+=4.6)if(R()<win)o+=`<rect x="${wx.toFixed(1)}" y="${wy}" width="2" height="2.8" fill="${R()<.78?'#ffd48a':'#a9e6ff'}" opacity="${(.3+R()*.7).toFixed(2)}"/>`;
+   x+=w+(R()*3|0)}
+  return o};
+ return `<svg class="sky far" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${layer(44,96,'#1a2145',.14)}</svg><svg class="sky near" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${layer(22,58,'#090c1f',.2)}</svg>`})();
+const BACKDROP=`<div class="rbgf" aria-hidden="true"><div class="kb"><i class="bk b1"></i><i class="bk b2"></i>${SKY}</div><i class="gr"></i><i class="vg"></i></div>`;
 
 function rEl(it,idx){
  const kind=it.t==='h'?it.r.k:it.t==='q'?'q':'m';
@@ -3497,18 +3708,19 @@ function rEl(it,idx){
  let inner='';
  if(it.t==='h'){
   const r=it.r,ch=r.k==='ch',vis=r.v||(ch?'domino':''),fk=r.k==='f';
+  const gl=l=>{const v=vocabX(l.replace(/\*/g,'').replace(/\|/g,' '),2);return v.length?`<small class="cg">${v.map(g=>`<span><b>${esc(g.t)}</b> ${esc(g.es)}</span>`).join('')}</small>`:''};
   const capH=l=>fk?(p=>`<b class="ct">${rich(p[0])}</b><span class="cm">${rich(p[1]||'')}</span>`)(l.split('|')):rich(l);
   const txt=[r.t,r.l.join(' '),r.p,r.dp.join(' ')].join(' ').replace(/\*/g,'').replace(/\|/g,' ');
   inner=`<h2 class="rt rv">${rich(r.t)}</h2><div class="rvis rv${ch?' small':''}">${scene(vis)}<div class="rstk" aria-hidden="true">${ic(RKI[r.k][1])}</div></div>`+
    (fk?`<div class="rfm rv">${esc(r.x)}</div>`:'')+
-   (ch?`<div class="rchain">${r.l.map((n,i)=>`<div class="nl rv"><div class="nd">${rich(n)}</div>${i<r.l.length-1?'<i class="ar">↓</i>':''}</div>`).join('')}</div>`:`<div class="rcapw">${r.l.map(l=>`<div class="cap">${capH(l)}</div>`).join('')}</div>`)+
-   `<div class="rp rv">${rich(r.p)}</div><div class="res">${esc(r.es)}</div><div class="rend rv"><button class="chipbtn" data-act="rwhy">${ic('help')}Why?</button><button class="chipbtn" data-act="rreplay">${ic('redo')}Replay</button></div>${vocabChips(txt,3)}`;
+   (ch?`<div class="rchain">${r.l.map((n,i)=>`<div class="nl rv"><div class="nd">${rich(n)}${gl(n)}</div>${i<r.l.length-1?'<i class="ar">↓</i>':''}</div>`).join('')}</div>`:`<div class="rcapw">${r.l.map(l=>`<div class="cap">${capH(l)}${gl(l)}</div>`).join('')}</div>`)+
+   `<div class="rp rv">${rich(r.p)}</div><div class="res">${esc(r.es)}</div><div class="rend rv"><button class="chipbtn" data-act="rwhy">${ic('help')}Why?</button><button class="chipbtn" data-act="rreplay">${ic('redo')}Replay</button></div><div class="rchk rv" id="rchk-${r.id}"><span>Did you get it?</span><button class="chipbtn ok" data-act="rgot">${ic('check')}Got it</button><button class="chipbtn" data-act="runs">${ic('help')}Not sure</button></div>${vocabChips(txt,3)}`;
  }else if(it.t==='q'){
   inner=`<h2 class="rqt">${rich(it.q.q)}</h2><div class="opts ropts">${it.m.o.map((o,i)=>`<button class="opt" data-act="rqpick" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o.t)}</span></button>`).join('')}</div><div class="fb rexp good" hidden></div>`;
  }else{
   inner=`<h2 class="rqt big">${rich(TF[it.i][0])}</h2><div class="rmf"><button class="btn pink big" data-act="rmpick" data-v="0">${ic('x')}Myth</button><button class="btn grn big" data-act="rmpick" data-v="1">${ic('check')}Fact</button></div><div class="stamp" aria-hidden="true"></div><div class="fb rexp good" hidden></div>`;
  }
- return `<section class="reel k-${kind}" style="--wc:${col}" data-i="${idx}"><div class="rbg"></div><div class="rbody"><div class="rhead"><span class="rk">${ic(RKI[kind][1])}${RKI[kind][0]}</span><span class="rw">${esc(wl)}</span></div>${inner}</div><div class="rhint">${ic('up')}<span>Swipe up</span></div></section>`;
+ return `<section class="reel k-${kind}" style="--wc:${col}" data-i="${idx}"><div class="rbody"><div class="rhead"><span class="rk">${ic(RKI[kind][1])}${RKI[kind][0]}</span><span class="rw">${esc(wl)}</span>${it.t==='h'&&S.unsure&&S.unsure[it.r.id]?'<span class="rrev">Review</span>':''}</div>${inner}</div><div class="rhint">${ic('up')}<span>Swipe up</span></div></section>`;
 }
 
 function appendReels(n){
@@ -3536,6 +3748,15 @@ function rAdvance(idx,ms){
 }
 
 /* a hand-made reel: title, animated scene, one big caption at a time, punch with burst, then Why / Replay */
+function scnCount(root){
+ if(RM)return;
+ $$('text.v',root).forEach(t=>{
+  const raw=t.textContent.trim(),m=/^([+−\-]?)(\d+(?:\.\d+)?)(.*)$/.exec(raw);if(!m)return;
+  const sg=m[1],end=parseFloat(m[2]),dec=(m[2].split('.')[1]||'').length,suf=m[3],t0=performance.now()+450,dur=950;
+  t.textContent=sg+(0).toFixed(dec)+suf;
+  const step=n=>{const k=Math.min(1,Math.max(0,(n-t0)/dur)),e=1-Math.pow(1-k,3);t.textContent=sg+(end*e).toFixed(dec)+suf;if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step)})
+}
 function runReel(el,it,idx){
  const ctl=mkCtl(),r=it.r,kind=r.k,ch=kind==='ch',caps=$$('.cap',el),pills=$$('.nl',el),steps=ch?pills:caps,N=steps.length,first=!it.seen;
  it.seen=true;rbarSet(0);
@@ -3544,24 +3765,24 @@ function runReel(el,it,idx){
   await slp(ctl,260);if(ctl.dead)return;
   $('.rt',el).classList.add('in');SFX.whoosh();vib(5);
   await slp(ctl,420);if(ctl.dead)return;
-  $('.rvis',el).classList.add('in');sx(520,.1,'triangle',.07);sx(780,.14,'triangle',.05,.07);
+  $('.rvis',el).classList.add('in');SFX.rIn();scnCount($(".rvis",el));
   await slp(ctl,kind==='f'?700:1100);if(ctl.dead)return;
   if(kind==='f'){$('.rfm',el).classList.add('in');SFX.stamp();await slp(ctl,700);if(ctl.dead)return}
   for(let i=0;i<N;i++){
    const e=steps[i],t=plain(r.l[i]);
-   if(ch){e.classList.add('in');sx(300+i*85,.14,'triangle',.09);if(i>=N-2)SFX.hit()}
-   else{caps.forEach(c=>c.classList.remove('on'));void e.offsetWidth;e.classList.add('on');sx(430+i*55,.09,'sine',.07);sx(860+i*80,.06,'triangle',.03,.05)}
+   if(ch){e.classList.add('in');SFX.rStep(i);if(i>=N-2)SFX.hit()}
+   else{caps.forEach(c=>c.classList.remove('on'));void e.offsetWidth;e.classList.add('on');SFX.rCap(i)}
    vib(6);rbarSet((i+1)/(N+1));
    if(S.nar){await speak(t);if(ctl.dead)return;await slp(ctl,220)}
    else{const w=t.split(/\s+/).length;await slp(ctl,ch?950:Math.min(2700,Math.max(1500,600+w*330)))}
    if(ctl.dead)return}
   caps.forEach(c=>c.classList.remove('on'));
   const rp=$('.rp',el);rp.classList.add('in');el.classList.add('punch');
-  sx(660,.12,'triangle',.08);sx(990,.22,'triangle',.07,.08);sx(1320,.3,'sine',.05,.16);vib([10,30,14]);
+  SFX.rPunch();SFX.rSlam();vib([10,30,14]);
   const bb=rp.getBoundingClientRect();confetti(bb.left+bb.width/2,bb.top,28);shake($('.rvis',el));
   if(S.nar){await speak(plain(r.p));if(ctl.dead)return}
   await slp(ctl,650);if(ctl.dead)return;
-  $('.rend',el).classList.add('in');el.classList.add('fin');rbarSet(1);
+  $('.rend',el).classList.add('in');const ck=$('.rchk',el);if(ck&&!(S.got&&S.got[r.id]))ck.classList.add('in');el.classList.add('fin');rbarSet(1);
   if(first&&!S.reels[r.id]){S.reels[r.id]=1;addXp(4);addCoins(1,true);floatXP(rp,'+4 XP')}
   if(first)rWatched();
   const w=$('#rb-why');if(w)w.classList.add('nudge');
@@ -3632,6 +3853,7 @@ function activate(idx){
  const el=$('#rfeed').children[idx],it=RS.items[idx];if(!el||!it)return;
  if(RS.act>=0)SFX.whoosh();
  closeDeepNow();RS.act=idx;$$('.reel.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');
+ {const o=$('#rl');if(o)o.style.setProperty('--wc',el.style.getPropertyValue('--wc'))}
  RS.ctl=it.t==='h'?runReel(el,it,idx):it.t==='q'?runQuiz(el,it,idx):runMyth(el,it,idx);
  railUpdate();rStat();
  if(idx>=RS.items.length-4)appendReels(12);
@@ -3641,7 +3863,7 @@ function openReels(filter){
  RS={filter:filter||null,items:[],used:new Set(),slot:0,act:-1,ctl:null,auto:true,combo:0,n:0,x0:S.xp,io:null};
  const chips=[['','For you'],...W.map(w=>[w.id,w.k])];
  const o=document.createElement('div');o.id='rl';o.className=S.es?'es':'';o.setAttribute('role','dialog');o.setAttribute('aria-label','Reels');
- o.innerHTML=`<div class="rtopb"><button class="ib" data-act="rlclose" aria-label="Close reels">${ic('x')}</button><div class="rbarw"><div class="rbar"><u id="rlbar"></u></div></div><span class="rstat" id="rlstat"></span></div>
+ o.innerHTML=`${BACKDROP}<div class="rtopb"><button class="ib" data-act="rlclose" aria-label="Close reels">${ic('x')}</button><div class="rbarw"><div class="rbar"><u id="rlbar"></u></div></div><span class="rstat" id="rlstat"></span></div>
  <div class="rchips">${chips.map(c=>`<button class="${(RS.filter||'')===c[0]?'on':''}" data-act="rlfilter" data-f="${c[0]}">${esc(c[1])}</button>`).join('')}</div>
  <div class="rfeed" id="rfeed" tabindex="0"></div>
  <div class="rrail"><button class="rb" id="rb-like" data-act="rllike" aria-label="Like this reel">${ic('heart')}<span>Like</span></button><button class="rb" id="rb-why" data-act="rwhy" aria-label="Explain this reel">${ic('help')}<span>Why?</span></button><button class="rb" id="rb-es" data-act="rles" aria-label="Show the Spanish line"><b class="esb">ES</b><span>Spanish</span></button><button class="rb" id="rb-nar" data-act="rlnar" aria-label="Read aloud">${ic('speak')}<span>Voice</span></button><button class="rb on" id="rb-auto" data-act="rlauto" aria-label="Autoplay">${ic('play')}<span>Auto</span></button></div>`;
@@ -3701,6 +3923,10 @@ Object.assign(ACT,{
  rmpick:d=>rmAnswer(RS&&RS.act,+d.v),
  rllike:(d,el)=>{if(!RS)return;const it=RS.items[RS.act];if(!it)return;const k=rkey(it);S.rlike[k]=S.rlike[k]?0:1;save();railUpdate();if(S.rlike[k]){SFX.pop();vib(10);floatXP(el,'♥','var(--pink)');confetti(innerWidth-40,innerHeight*.6,14)}},
  rlnar:()=>{S.nar=!S.nar;save();if(!S.nar)hush();else if(!NARok)toast('Voice is not available in this browser');railUpdate()},
+ rgot:(d,el)=>{if(!RS)return;const it=RS.items[RS.act];if(!it||it.t!=='h')return;const r=it.r;S.got=S.got||{};S.unsure=S.unsure||{};const row=el.closest('.rchk');
+  if(!S.got[r.id]){S.got[r.id]=1;delete S.unsure[r.id];addXp(2);addCoins(1,true);floatXP(el,'+2 XP');SFX.ok(5);vib([8,20,8]);const b=el.getBoundingClientRect();confetti(b.left+b.width/2,b.top,16)}
+  row.innerHTML='<span class="done">'+ic('check')+' Locked in</span>';save();if(RS.auto)rAdvance(RS.act,1700)},
+ runs:(d,el)=>{if(!RS)return;const it=RS.items[RS.act];if(!it||it.t!=='h')return;S.unsure=S.unsure||{};S.unsure[it.r.id]=1;save();const row=el.closest('.rchk');row.innerHTML='<span class="done">'+ic('help')+' We will bring it back</span>';openDeep()},
  rwhy:()=>openDeep(),rdclose:()=>closeDeep(),rreplay:()=>rReplay(),
  rles:()=>{S.es=!S.es;save();const o=$('#rl');if(o)o.classList.toggle('es',S.es);railUpdate()},
  rlauto:()=>{if(!RS)return;RS.auto=!RS.auto;if(!RS.auto&&RS.ctl)clearTimeout(RS.ctl.adv);railUpdate()}
