@@ -2288,7 +2288,7 @@ const DEF=()=>({xp:0,streak:0,last:'',day:{},q:{},best:{camino:0,tf:0,ar:0,mt:0,
 let S=DEF();
 try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);S=Object.assign(DEF(),o);S.best=Object.assign(DEF().best,o.best||{});S.mis=Object.assign(DEF().mis,o.mis||{});S.inv=Object.assign(DEF().inv,o.inv||{});if(S.esv!==3){S.es=true;S.esv=3}if(S.pv!==2){S.pace=3;S.pv=2}}}catch(e){}
 let saveT=0;
-const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},150)};
+const save=()=>{S.ts=Date.now();SYNC.touch();clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},150)};
 
 const lvl=xp=>1+Math.floor(Math.sqrt(xp/40));
 const lvlStart=L=>40*(L-1)*(L-1);
@@ -3433,6 +3433,7 @@ function settings(){
  <div class="row"><span>Sound check</span><button class="btn sm" data-act="sndtest">Play test</button></div>
  <p class="mut sm sndst" id="sndst"></p><div id="sndans"></div>
  <label class="row" for="exd"><span>Exam date</span><input type="date" id="exd" value="${esc(S.date)}"></label>
+ <p class="mut sm" id="syncst" role="status">${SYNC.text()}</p>
  <button class="btn ghost wide" id="rst" data-act="reset">Delete all progress</button></div>`;
  $('#exd').addEventListener('change',e=>{S.date=e.target.value;save();if(CUR.n==='home')V.home()});
  auInfo();
@@ -3473,7 +3474,7 @@ const ACT={
  reset:()=>{
   const b=$('#rst');
   if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Sure? Tap again';b.classList.add('pink');rstT=setTimeout(()=>{b.dataset.arm='';b.textContent='Delete all progress';b.classList.remove('pink')},4000)}
-  else{clearTimeout(rstT);S=DEF();try{localStorage.removeItem(KEY)}catch(e){}misReset();$('#modal').hidden=true;toast('Progress deleted');go('home')}
+  else{clearTimeout(rstT);S=DEF();S.rz=Date.now();S.syn=1;misReset();save();$('#modal').hidden=true;toast('Progress deleted');go('home')}
  }
 };
 document.addEventListener('click',e=>{
@@ -4052,8 +4053,63 @@ Object.assign(ACT,{
  rlauto:()=>{if(!RS)return;RS.auto=!RS.auto;if(!RS.auto&&RS.ctl)clearTimeout(RS.ctl.adv);railUpdate()}
 });
 
+/* ===== account copy: progress also lives in your private space (data/users/<your id>) ===== */
+const SYNC=(()=>{
+ let ref=null,st='wait',busy=false,again=false,t=0;
+ const mx=(a,b)=>Math.max(a||0,b||0),keys=(a,b)=>[...new Set([...Object.keys(a||{}),...Object.keys(b||{})])];
+ const map=(a,b,f)=>{const r={};for(const k of keys(a,b))r[k]=f((a||{})[k],(b||{})[k]);return r};
+ /* a = this device, b = account. Nothing already earned is lost; the later "delete all" wins */
+ function merge(a,b){
+  if((a.rz||0)!==(b.rz||0))return JSON.parse(JSON.stringify((a.rz||0)>(b.rz||0)?a:b));
+  const first=!a.syn,nw=!first&&(a.ts||0)>=(b.ts||0)?a:b,od=nw===a?b:a,m=Object.assign({},od,nw);
+  m.q=map(a.q,b.q,(x,y)=>!x?y:!y?x:x.c+x.w===y.c+y.w?((nw===a)?x:y):x.c+x.w>y.c+y.w?x:y);
+  m.day=map(a.day,b.day,mx);m.best=map(a.best,b.best,mx);
+  m.xp=Math.max(a.xp||0,b.xp||0,Object.values(m.day).reduce((s,n)=>s+n,0));
+  for(const k of ['maxCombo','ans','ok','d5','perfAr','wins','jp','rseen','rbest','lk','boost','ts'])m[k]=mx(a[k],b[k]);
+  for(const k of ['les','cards','reels','deep','got','boss','badges'])m[k]=Object.assign({},od[k],nw[k]);
+  m.rlike=Object.assign({},od.rlike,nw.rlike);
+  m.fc=first?map(a.fc,b.fc,mx):Object.assign({},od.fc,nw.fc);
+  m.unsure=Object.assign({},od.unsure,nw.unsure);for(const k in m.unsure)if(m.got[k])delete m.unsure[k];
+  if(first){m.coins=mx(a.coins,b.coins);m.inv=map(a.inv,b.inv,mx)}
+  for(const k of ['wheel','chest'])m[k]=[a[k]||'',b[k]||''].sort()[1];
+  m.date=nw.date||od.date||'';
+  const la=a.last||'',lb=b.last||'';m.last=la>lb?la:lb;m.streak=la===lb?mx(a.streak,b.streak):la>lb?a.streak:b.streak;
+  const da=a.mis||{},d=b.mis||{};
+  m.mis=(da.d||'')===(d.d||'')?{d:d.d||'',a:mx(da.a,d.a),c:mx(da.c,d.c),g:mx(da.g,d.g),r:mx(da.r,d.r),done:[...new Set([...(da.done||[]),...(d.done||[])])]}:(da.d||'')>(d.d||'')?da:d;
+  /* exam history: keep repeated identical results, only drop the ones both copies share */
+  const h=[...(b.hist||[])],left=h.map(x=>JSON.stringify(x));
+  for(const x of a.hist||[]){const i=left.indexOf(JSON.stringify(x));if(i>=0)left.splice(i,1);else h.push(x)}
+  m.hist=h.sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0).slice(0,12);
+  return m}
+ const TX={wait:'Connecting to your account…',saving:'Saving to your account…',ok:'Progress saved in your account',off:'Progress saved on this device only',err:'Could not save to your account. It is still safe on this device.'};
+ const say=s=>{st=s;const e=document.getElementById('syncst');if(e)e.textContent=TX[s]};
+ /* short readable summary, so the study planner knows the weak topics */
+ const sum=()=>({pct:readyPct(),xp:S.xp,streak:streakNow(),exam:S.best.exam,road:S.best.camino,exams:S.hist.slice(0,5).map(h=>({d:h.d,n:h.n,nota:h.nota})),
+  topics:W.map(w=>{let tot=0,seen=0,n=0,f=0;for(const q of Q)if(q.w===w.id){tot++;const s=S.q[q.i];if(s){seen++;n+=s.c+s.w;f+=s.w}}return{id:w.id,name:w.n,tot,seen,n,f,boss:!!S.boss[w.id]}})});
+ async function run(){
+  if(!ref)return;if(busy){again=true;return}busy=true;again=false;clearTimeout(t);
+  try{
+   const sn=await ref.get();if(!sn.exists&&sn.metadata&&sn.metadata.fromCache)throw 0;
+   const js=sn.exists?sn.data().json:'',old=S.xp+'|'+S.ans+'|'+S.coins;
+   if(js){S=Object.assign(DEF(),merge(S,JSON.parse(js)));misReset()}
+   S.syn=1;const out=JSON.stringify(S);
+   if(old!==S.xp+'|'+S.ans+'|'+S.coins){hud();if(CUR.n==='home'&&$('#modal').hidden)V.home()}
+   try{localStorage.setItem(KEY,out)}catch(e){}
+   if(out!==js&&(js||S.ts||S.xp||S.ans)){say('saving');await ref.set({json:out,sum:sum(),at:Date.now()})}
+   say('ok')
+  }catch(e){say('err');clearTimeout(t);t=setTimeout(run,30000)}
+  busy=false;if(again)touch()}
+ const touch=()=>{if(!ref)return;clearTimeout(t);t=setTimeout(run,1200)};
+ async function start(){
+  try{if(!window.claude||!window.claude.use)return say('off');
+   const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]),id=db&&user&&await user.id();
+   if(!id)return say('off');ref=db.doc('data/users/'+id+'/progreso');await run()}catch(e){say('off')}}
+ document.addEventListener('visibilitychange',()=>{if(ref){clearTimeout(t);run()}});
+ return{start,touch,merge,text:()=>TX[st]}
+})();
+
 /* ===== start ===== */
-hud();go('home');
+hud();go('home');SYNC.start();
 
 </script>
 </body>
